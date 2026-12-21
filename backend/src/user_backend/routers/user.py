@@ -76,6 +76,8 @@ async def update_user(user_id: int, data: UpdateUser):
         if user is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
 
+        if data.name is not None:
+            user.name = data.name
         if data.age is not None:
             user.age = data.age
         if data.male is not None:
