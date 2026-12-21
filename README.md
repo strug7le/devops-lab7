@@ -27,12 +27,12 @@ python -m pytest tests/test_user.py -v
 
 ## Реестр образов
 
-Образ публикуется в GitHub Container Registry: `ghcr.io/strug7le/my-app:latest`.
+Образ публикуется в Docker Hub: `stru7gle/my-app:latest` (переменная
+`DOCKERHUB_USERNAME` и секрет `DOCKERHUB_TOKEN` заданы в настройках
+репозитория).
 
-Для публикации в Docker Hub достаточно задать в настройках репозитория
-(`Settings → Secrets and variables → Actions`) переменную `DOCKERHUB_USERNAME`
-и секрет `DOCKERHUB_TOKEN` — соответствующие шаги рабочего процесса
-`build-and-delivery.yml` включатся автоматически.
+Дополнительно образ публикуется в GitHub Container Registry:
+`ghcr.io/strug7le/my-app:latest`.
 
 ## Защита главной ветки
 
@@ -44,5 +44,5 @@ Pull Request не может быть влит в `main`.
 ## Запуск приложения из опубликованного образа
 
 ```bash
-docker run ghcr.io/strug7le/my-app:latest
+docker run stru7gle/my-app:latest
 ```
